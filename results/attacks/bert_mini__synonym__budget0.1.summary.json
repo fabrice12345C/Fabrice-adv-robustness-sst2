@@ -1,0 +1,15 @@
+{
+  "model": "bert_mini",
+  "attack": "synonym",
+  "tag": "budget0.1",
+  "n": 500,
+  "clean_acc": 0.85,
+  "adv_acc": 0.56,
+  "adv_acc_ci_low": 0.518,
+  "adv_acc_ci_high": 0.6020499999999998,
+  "attack_success_rate": 0.3411764705882353,
+  "avg_perturb_ratio": 0.06722390312621125,
+  "avg_queries": 18.28470588235294,
+  "avg_semantic_sim": 0.9213337922918385,
+  "seconds": 40.57351880008355
+}

@@ -1,0 +1,15 @@
+{
+  "model": "cnn",
+  "attack": "synonym",
+  "tag": "budget0.5",
+  "n": 500,
+  "clean_acc": 0.802,
+  "adv_acc": 0.262,
+  "adv_acc_ci_low": 0.224,
+  "adv_acc_ci_high": 0.3,
+  "attack_success_rate": 0.6733167082294265,
+  "avg_perturb_ratio": 0.12340566531290018,
+  "avg_queries": 25.311720698254366,
+  "avg_semantic_sim": 0.9026363774582192,
+  "seconds": 50.753708800068125
+}

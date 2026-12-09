@@ -1,0 +1,10 @@
+{
+  "name": "tfidf_char",
+  "model": "tfidf_char",
+  "defense": "none",
+  "n_train": 64978,
+  "train_seconds": 11.889569699997082,
+  "num_parameters": 64374,
+  "size_mb": 1.702824,
+  "best_dev_acc": 0.887
+}

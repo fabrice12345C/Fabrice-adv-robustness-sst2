@@ -1,0 +1,15 @@
+{
+  "model": "cnn",
+  "attack": "char",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.802,
+  "adv_acc": 0.2,
+  "adv_acc_ci_low": 0.164,
+  "adv_acc_ci_high": 0.2360499999999997,
+  "attack_success_rate": 0.7506234413965087,
+  "avg_perturb_ratio": 0.13889105263671966,
+  "avg_queries": 47.61596009975062,
+  "avg_semantic_sim": 0.8138183047902149,
+  "seconds": 30.90659109991975
+}

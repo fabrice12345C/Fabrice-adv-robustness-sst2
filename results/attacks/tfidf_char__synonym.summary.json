@@ -1,0 +1,15 @@
+{
+  "model": "tfidf_char",
+  "attack": "synonym",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.814,
+  "adv_acc": 0.258,
+  "adv_acc_ci_low": 0.22,
+  "adv_acc_ci_high": 0.3,
+  "attack_success_rate": 0.683046683046683,
+  "avg_perturb_ratio": 0.11205287982541288,
+  "avg_queries": 23.03194103194103,
+  "avg_semantic_sim": 0.9011155131051867,
+  "seconds": 113.82169270003214
+}

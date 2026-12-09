@@ -1,0 +1,71 @@
+# Central configuration for all experiments. Every script reads this file.
+seed: 42
+
+paths:
+  checkpoints: models/checkpoints
+  results: results
+  figures: figures
+
+data:
+  dev_size: 2000          # stratified held-out split of the GLUE train set
+  # test = GLUE SST-2 validation set (872 sentences, labels public)
+
+models:
+  tfidf_word:             # baseline 1: linear bag of word 1-2 grams
+    type: tfidf
+    analyzer: word
+    C: 4.0
+  tfidf_char:             # ablation: character 2-5 grams (typo tolerant?)
+    type: tfidf
+    analyzer: char_wb
+    C: 4.0
+  cnn:                    # baseline 2: Kim (2014) TextCNN, random-init embeddings
+    type: neural
+    arch: cnn
+    max_len: 64
+    min_freq: 1
+    epochs: 4
+    lr: 0.001
+    batch_size: 64
+    params: {emb_dim: 128, n_filters: 100, kernel_sizes: [3, 4, 5], dropout: 0.5}
+  bilstm:                 # baseline 3: bidirectional LSTM + max pooling
+    type: neural
+    arch: bilstm
+    max_len: 64
+    min_freq: 1
+    epochs: 4
+    lr: 0.001
+    batch_size: 64
+    params: {emb_dim: 128, hidden: 128, dropout: 0.3}
+  bert_mini:              # small pre-trained transformer (4 layers, 11M params)
+    type: transformer
+    model_name: google/bert_uncased_L-4_H-256_A-4
+    max_len: 64
+    epochs: 2
+    lr: 0.0001
+    batch_size: 32
+    train_subset: null    # full training set
+  distilbert:             # main model (66M params)
+    type: transformer
+    model_name: distilbert-base-uncased
+    max_len: 64
+    epochs: 1
+    lr: 0.00003
+    batch_size: 32
+    train_subset: 30000   # CPU budget: ~18 min / run; same subset for every variant
+    eval_every: 250
+
+defenses:
+  augment:                # random typos / synonyms on a fraction of the training set
+    frac: 0.5
+    p: 0.15
+  adv_train:              # attack the trained model on training examples, retrain on clean+adv
+    n_examples: 3000
+    attacks: [char, synonym]
+
+attack:
+  n_examples: 500         # fixed random subset of the test set that every model is attacked on
+  max_perturb_ratio: 0.3  # at most 30% of the words may change
+  max_candidates: 10      # candidates tried per word
+  synonym_sim_threshold: 0.8
+  paraphrase_sim_threshold: 0.8

@@ -1,0 +1,32 @@
+{
+  "name": "bilstm",
+  "model": "bilstm",
+  "defense": "none",
+  "n_train": 64978,
+  "train_seconds": 148.36359439999796,
+  "num_parameters": 2158978,
+  "size_mb": 8.901792,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4498335431148194,
+      "dev_acc": 0.874
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23330481708124992,
+      "dev_acc": 0.9085
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1599881365441664,
+      "dev_acc": 0.924
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11974781770870296,
+      "dev_acc": 0.925
+    }
+  ],
+  "best_dev_acc": 0.925
+}

@@ -1,0 +1,15 @@
+{
+  "model": "bert_mini",
+  "attack": "paraphrase",
+  "tag": "sim0.7",
+  "n": 500,
+  "clean_acc": 0.85,
+  "adv_acc": 0.714,
+  "adv_acc_ci_low": 0.674,
+  "adv_acc_ci_high": 0.754,
+  "attack_success_rate": 0.16,
+  "avg_perturb_ratio": 0.32124594744654167,
+  "avg_queries": 8.567058823529411,
+  "avg_semantic_sim": 0.8727606631377164,
+  "seconds": 24.47057869983837
+}

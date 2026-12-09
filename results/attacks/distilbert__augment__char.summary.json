@@ -1,0 +1,15 @@
+{
+  "model": "distilbert__augment",
+  "attack": "char",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.898,
+  "adv_acc": 0.198,
+  "adv_acc_ci_low": 0.164,
+  "adv_acc_ci_high": 0.232,
+  "attack_success_rate": 0.779510022271715,
+  "avg_perturb_ratio": 0.13298576816739796,
+  "avg_queries": 44.23162583518931,
+  "avg_semantic_sim": 0.8078382794771876,
+  "seconds": 260.2207386000082
+}

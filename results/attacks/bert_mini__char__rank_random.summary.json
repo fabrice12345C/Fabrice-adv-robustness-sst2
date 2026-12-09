@@ -1,0 +1,15 @@
+{
+  "model": "bert_mini",
+  "attack": "char",
+  "tag": "rank_random",
+  "n": 500,
+  "clean_acc": 0.85,
+  "adv_acc": 0.224,
+  "adv_acc_ci_low": 0.188,
+  "adv_acc_ci_high": 0.26,
+  "attack_success_rate": 0.7364705882352941,
+  "avg_perturb_ratio": 0.16368359097834367,
+  "avg_queries": 39.663529411764706,
+  "avg_semantic_sim": 0.7849275142716142,
+  "seconds": 41.772145099937916
+}

@@ -1,0 +1,42 @@
+{
+  "name": "cnn__adv",
+  "model": "cnn",
+  "defense": "adv",
+  "n_train": 66119,
+  "train_seconds": 236.46083359979093,
+  "num_parameters": 2048774,
+  "size_mb": 8.460779,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5309036383215032,
+      "dev_acc": 0.8575
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3145988457389769,
+      "dev_acc": 0.893
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22699345801471915,
+      "dev_acc": 0.9115
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18387245879731798,
+      "dev_acc": 0.927
+    }
+  ],
+  "best_dev_acc": 0.927,
+  "adv_generation": {
+    "char_success": 641,
+    "synonym_success": 500,
+    "char_failed": 778,
+    "synonym_failed": 917,
+    "synonym_skipped": 83,
+    "char_skipped": 81
+  },
+  "n_adversarial": 1141,
+  "adv_gen_seconds": 277.06308709993027
+}

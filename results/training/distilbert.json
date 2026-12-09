@@ -1,0 +1,40 @@
+{
+  "name": "distilbert",
+  "model": "distilbert",
+  "defense": "none",
+  "n_train": 30000,
+  "train_seconds": 1516.569704100024,
+  "num_parameters": 66955010,
+  "size_mb": 268.545284,
+  "history": [
+    {
+      "step": 250,
+      "epoch": 1,
+      "train_loss": 0.3969763239324093,
+      "elapsed_s": 274.0,
+      "dev_acc": 0.8945
+    },
+    {
+      "step": 500,
+      "epoch": 1,
+      "train_loss": 0.2690429556518793,
+      "elapsed_s": 592.4,
+      "dev_acc": 0.9155
+    },
+    {
+      "step": 750,
+      "epoch": 1,
+      "train_loss": 0.22100370064377783,
+      "elapsed_s": 1088.6,
+      "dev_acc": 0.9285
+    },
+    {
+      "step": 938,
+      "epoch": 1,
+      "train_loss": 0.15807700034976005,
+      "elapsed_s": 1493.1,
+      "dev_acc": 0.929
+    }
+  ],
+  "best_dev_acc": 0.929
+}

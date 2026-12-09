@@ -1,0 +1,26 @@
+{
+  "name": "bert_mini",
+  "model": "bert_mini",
+  "defense": "none",
+  "n_train": 64978,
+  "train_seconds": 1126.687892800197,
+  "num_parameters": 11171074,
+  "size_mb": 45.405466,
+  "history": [
+    {
+      "step": 2031,
+      "epoch": 1,
+      "train_loss": 0.33664349433179563,
+      "elapsed_s": 568.6,
+      "dev_acc": 0.914
+    },
+    {
+      "step": 4062,
+      "epoch": 2,
+      "train_loss": 0.18218208548985695,
+      "elapsed_s": 1123.8,
+      "dev_acc": 0.9265
+    }
+  ],
+  "best_dev_acc": 0.9265
+}

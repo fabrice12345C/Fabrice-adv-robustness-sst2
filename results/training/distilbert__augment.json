@@ -1,0 +1,47 @@
+{
+  "name": "distilbert__augment",
+  "model": "distilbert",
+  "defense": "augment",
+  "n_train": 37138,
+  "train_seconds": 1881.3941015000455,
+  "num_parameters": 66955010,
+  "size_mb": 268.545293,
+  "history": [
+    {
+      "step": 250,
+      "epoch": 1,
+      "train_loss": 0.41577732607722284,
+      "elapsed_s": 419.6,
+      "dev_acc": 0.8935
+    },
+    {
+      "step": 500,
+      "epoch": 1,
+      "train_loss": 0.2686764331459999,
+      "elapsed_s": 812.1,
+      "dev_acc": 0.9035
+    },
+    {
+      "step": 750,
+      "epoch": 1,
+      "train_loss": 0.23850799729675054,
+      "elapsed_s": 1188.1,
+      "dev_acc": 0.9165
+    },
+    {
+      "step": 1000,
+      "epoch": 1,
+      "train_loss": 0.22538938996195793,
+      "elapsed_s": 1598.2,
+      "dev_acc": 0.928
+    },
+    {
+      "step": 1161,
+      "epoch": 1,
+      "train_loss": 0.1306444419026375,
+      "elapsed_s": 1859.4,
+      "dev_acc": 0.928
+    }
+  ],
+  "best_dev_acc": 0.928
+}

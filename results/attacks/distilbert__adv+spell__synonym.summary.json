@@ -1,0 +1,15 @@
+{
+  "model": "distilbert__adv+spell",
+  "attack": "synonym",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.904,
+  "adv_acc": 0.456,
+  "adv_acc_ci_low": 0.412,
+  "adv_acc_ci_high": 0.4980499999999997,
+  "attack_success_rate": 0.49557522123893805,
+  "avg_perturb_ratio": 0.1084199526742745,
+  "avg_queries": 25.993362831858406,
+  "avg_semantic_sim": 0.8978412635624409,
+  "seconds": 224.74733190005645
+}

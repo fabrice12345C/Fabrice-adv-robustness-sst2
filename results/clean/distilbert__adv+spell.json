@@ -1,0 +1,8 @@
+{
+  "name": "distilbert__adv+spell",
+  "accuracy": 0.9025229357798165,
+  "acc_ci_low": 0.8818807339449541,
+  "acc_ci_high": 0.9220183486238532,
+  "macro_f1": 0.9024550736653704,
+  "ms_per_example": 12.823527064195774
+}

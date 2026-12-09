@@ -1,0 +1,15 @@
+{
+  "model": "bilstm",
+  "attack": "synonym",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.83,
+  "adv_acc": 0.26,
+  "adv_acc_ci_low": 0.224,
+  "adv_acc_ci_high": 0.3,
+  "attack_success_rate": 0.6867469879518072,
+  "avg_perturb_ratio": 0.1125871435653454,
+  "avg_queries": 23.766265060240965,
+  "avg_semantic_sim": 0.9064570600526375,
+  "seconds": 107.31683919997886
+}

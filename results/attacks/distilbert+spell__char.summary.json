@@ -1,0 +1,15 @@
+{
+  "model": "distilbert+spell",
+  "attack": "char",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.892,
+  "adv_acc": 0.426,
+  "adv_acc_ci_low": 0.384,
+  "adv_acc_ci_high": 0.47,
+  "attack_success_rate": 0.5224215246636771,
+  "avg_perturb_ratio": 0.13865935178944505,
+  "avg_queries": 81.63452914798206,
+  "avg_semantic_sim": 0.8281174840589449,
+  "seconds": 52986.78867139993
+}

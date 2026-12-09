@@ -1,0 +1,15 @@
+{
+  "model": "cnn",
+  "attack": "paraphrase",
+  "tag": "sim0.7",
+  "n": 500,
+  "clean_acc": 0.802,
+  "adv_acc": 0.602,
+  "adv_acc_ci_low": 0.56,
+  "adv_acc_ci_high": 0.644,
+  "attack_success_rate": 0.24937655860349128,
+  "avg_perturb_ratio": 0.33717181150805836,
+  "avg_queries": 8.516209476309227,
+  "avg_semantic_sim": 0.8997613179683686,
+  "seconds": 15.56498619983904
+}

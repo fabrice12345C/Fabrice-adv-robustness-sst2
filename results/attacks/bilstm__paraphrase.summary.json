@@ -1,0 +1,15 @@
+{
+  "model": "bilstm",
+  "attack": "paraphrase",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.83,
+  "adv_acc": 0.658,
+  "adv_acc_ci_low": 0.616,
+  "adv_acc_ci_high": 0.7,
+  "attack_success_rate": 0.20722891566265061,
+  "avg_perturb_ratio": 0.31477258402463454,
+  "avg_queries": 7.387951807228916,
+  "avg_semantic_sim": 0.911522755096125,
+  "seconds": 4.495947599876672
+}

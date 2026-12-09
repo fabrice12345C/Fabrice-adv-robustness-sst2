@@ -1,0 +1,15 @@
+{
+  "model": "distilbert__adv",
+  "attack": "synonym",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.906,
+  "adv_acc": 0.482,
+  "adv_acc_ci_low": 0.438,
+  "adv_acc_ci_high": 0.524,
+  "attack_success_rate": 0.46799116997792495,
+  "avg_perturb_ratio": 0.11230270104714246,
+  "avg_queries": 26.688741721854306,
+  "avg_semantic_sim": 0.8984848508295024,
+  "seconds": 229.60161589994095
+}

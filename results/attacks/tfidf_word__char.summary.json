@@ -1,0 +1,15 @@
+{
+  "model": "tfidf_word",
+  "attack": "char",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.8,
+  "adv_acc": 0.274,
+  "adv_acc_ci_low": 0.236,
+  "adv_acc_ci_high": 0.312,
+  "attack_success_rate": 0.6575,
+  "avg_perturb_ratio": 0.13808350147731838,
+  "avg_queries": 47.0175,
+  "avg_semantic_sim": 0.8052950179480555,
+  "seconds": 28.736955899978057
+}

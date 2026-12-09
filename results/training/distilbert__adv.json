@@ -1,0 +1,50 @@
+{
+  "name": "distilbert__adv",
+  "model": "distilbert",
+  "defense": "adv",
+  "n_train": 31307,
+  "train_seconds": 53286.02653040015,
+  "num_parameters": 66955010,
+  "size_mb": 268.545289,
+  "history": [
+    {
+      "step": 250,
+      "epoch": 1,
+      "train_loss": 0.42807461947202685,
+      "elapsed_s": 52281.6,
+      "dev_acc": 0.8935
+    },
+    {
+      "step": 500,
+      "epoch": 1,
+      "train_loss": 0.2933410269767046,
+      "elapsed_s": 52634.3,
+      "dev_acc": 0.914
+    },
+    {
+      "step": 750,
+      "epoch": 1,
+      "train_loss": 0.25787716802954674,
+      "elapsed_s": 52978.4,
+      "dev_acc": 0.9185
+    },
+    {
+      "step": 979,
+      "epoch": 1,
+      "train_loss": 0.23236870655417444,
+      "elapsed_s": 53271.9,
+      "dev_acc": 0.9215
+    }
+  ],
+  "best_dev_acc": 0.9215,
+  "adv_generation": {
+    "char_failed": 464,
+    "synonym_success": 356,
+    "char_success": 951,
+    "synonym_failed": 1070,
+    "char_skipped": 85,
+    "synonym_skipped": 74
+  },
+  "n_adversarial": 1307,
+  "adv_gen_seconds": 851.8915745001286
+}

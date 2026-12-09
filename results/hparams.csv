@@ -1,0 +1,17 @@
+model,params,dev_acc,seconds
+tfidf_word,C=0.25,0.882,
+tfidf_word,C=0.5,0.9055,
+tfidf_word,C=1,0.921,
+tfidf_word,C=2,0.9255,
+tfidf_word,C=4,0.925,
+tfidf_word,C=8,0.9275,
+tfidf_word,C=16,0.9265,
+cnn,"lr=0.0003,dropout=0.3",0.893,
+cnn,"lr=0.0003,dropout=0.5",0.8745,
+cnn,"lr=0.001,dropout=0.3",0.9075,
+cnn,"lr=0.001,dropout=0.5",0.9095,
+cnn,"lr=0.003,dropout=0.3",0.9115,
+cnn,"lr=0.003,dropout=0.5",0.907,
+bert_mini,"lr=3e-05 (20k, 1 ep)",0.8245,100.63415919989347
+bert_mini,"lr=0.0001 (20k, 1 ep)",0.865,113.42468189983629
+bert_mini,"lr=0.0003 (20k, 1 ep)",0.8785,109.67285580001771

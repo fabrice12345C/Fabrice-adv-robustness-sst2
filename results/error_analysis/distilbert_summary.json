@@ -1,0 +1,180 @@
+{
+  "model": "distilbert",
+  "n_clean_errors": 90,
+  "n_adversarial_errors": 629,
+  "clean_primary": {
+    "negation": 21,
+    "contrast": 20,
+    "opposite_polarity_words": 14,
+    "no_sentiment_words": 13,
+    "mixed_polarity": 11,
+    "rare_words": 6,
+    "other": 5
+  },
+  "clean_tag_rates": {
+    "negation": {
+      "in_errors_%": 23.3,
+      "in_correct_%": 24.4
+    },
+    "contrast": {
+      "in_errors_%": 28.9,
+      "in_correct_%": 23.1
+    },
+    "mixed_polarity": {
+      "in_errors_%": 30.0,
+      "in_correct_%": 34.4
+    },
+    "no_sentiment_words": {
+      "in_errors_%": 23.3,
+      "in_correct_%": 11.5
+    },
+    "opposite_polarity_words": {
+      "in_errors_%": 36.7,
+      "in_correct_%": 16.8
+    },
+    "rare_words": {
+      "in_errors_%": 57.8,
+      "in_correct_%": 56.9
+    }
+  },
+  "clean_high_conf_errors": 14,
+  "adversarial_primary": {
+    "char": {
+      "multiple_typos_incl_sentiment_word": 135,
+      "typos_on_neutral_words_only": 117,
+      "single_typo_on_sentiment_word": 63,
+      "typo_creates_valid_word": 47
+    },
+    "paraphrase": {
+      "sentiment_words_replaced": 22,
+      "faithful_paraphrase": 11,
+      "sentiment_words_dropped": 6,
+      "negation_changed": 3
+    },
+    "synonym": {
+      "label_changing_substitution": 70,
+      "sentiment_word_weakened": 56,
+      "ungrammatical_substitution": 46,
+      "neutral_word_substitution": 33,
+      "same_polarity_synonym": 20
+    }
+  },
+  "changed_word_is_sentiment_word_%": {
+    "char": 62.7,
+    "synonym": 56.4
+  },
+  "success_by_length": {
+    "char": {
+      "1-10": {
+        "mean": 0.583,
+        "count": 72
+      },
+      "11-20": {
+        "mean": 0.797,
+        "count": 177
+      },
+      "21-30": {
+        "mean": 0.894,
+        "count": 151
+      },
+      ">30": {
+        "mean": 0.917,
+        "count": 48
+      }
+    },
+    "paraphrase": {
+      "1-10": {
+        "mean": 0.056,
+        "count": 72
+      },
+      "11-20": {
+        "mean": 0.096,
+        "count": 177
+      },
+      "21-30": {
+        "mean": 0.099,
+        "count": 151
+      },
+      ">30": {
+        "mean": 0.125,
+        "count": 48
+      }
+    },
+    "synonym": {
+      "1-10": {
+        "mean": 0.167,
+        "count": 72
+      },
+      "11-20": {
+        "mean": 0.469,
+        "count": 177
+      },
+      "21-30": {
+        "mean": 0.623,
+        "count": 151
+      },
+      ">30": {
+        "mean": 0.75,
+        "count": 48
+      }
+    }
+  },
+  "success_by_confidence": {
+    "char": {
+      "0.5-0.9": {
+        "mean": 0.954,
+        "count": 65
+      },
+      "0.9-0.99": {
+        "mean": 0.757,
+        "count": 239
+      },
+      ">0.99": {
+        "mean": 0.826,
+        "count": 144
+      }
+    },
+    "paraphrase": {
+      "0.5-0.9": {
+        "mean": 0.323,
+        "count": 65
+      },
+      "0.9-0.99": {
+        "mean": 0.079,
+        "count": 239
+      },
+      ">0.99": {
+        "mean": 0.014,
+        "count": 144
+      }
+    },
+    "synonym": {
+      "0.5-0.9": {
+        "mean": 0.846,
+        "count": 65
+      },
+      "0.9-0.99": {
+        "mean": 0.506,
+        "count": 239
+      },
+      ">0.99": {
+        "mean": 0.34,
+        "count": 144
+      }
+    }
+  },
+  "success_by_label": {
+    "char": {
+      "0": 0.682,
+      "1": 0.926
+    },
+    "paraphrase": {
+      "0": 0.134,
+      "1": 0.056
+    },
+    "synonym": {
+      "0": 0.433,
+      "1": 0.567
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "model": "distilbert",
+  "attack": "paraphrase",
+  "tag": "",
+  "n": 500,
+  "clean_acc": 0.896,
+  "adv_acc": 0.812,
+  "adv_acc_ci_low": 0.778,
+  "adv_acc_ci_high": 0.844,
+  "attack_success_rate": 0.09375,
+  "avg_perturb_ratio": 0.346513085912401,
+  "avg_queries": 7.578125,
+  "avg_semantic_sim": 0.9128823095843905,
+  "seconds": 110.51316460012458
+}

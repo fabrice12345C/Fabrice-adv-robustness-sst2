@@ -1,0 +1,16 @@
+attack,target,n_adv_examples,transfer_recovered_%,ci95,adaptive_ASR_%
+char,distilbert,362,0.0,"[0.0, 0.0]",80.8
+char,distilbert__augment,362,47.0,"[42.0, 51.9]",78.0
+char,distilbert__adv,362,53.3,"[48.1, 58.0]",70.9
+char,distilbert+spell,362,89.8,"[86.5, 92.8]",52.2
+char,distilbert__adv+spell,362,91.7,"[88.4, 94.2]",46.2
+synonym,distilbert,225,0.0,"[0.0, 0.0]",50.2
+synonym,distilbert__augment,225,37.3,"[31.1, 43.6]",48.8
+synonym,distilbert__adv,225,35.6,"[29.3, 42.2]",46.8
+synonym,distilbert+spell,225,15.1,"[10.2, 20.0]",52.0
+synonym,distilbert__adv+spell,225,39.1,"[33.3, 45.3]",49.6
+paraphrase,distilbert,42,0.0,"[0.0, 0.0]",9.4
+paraphrase,distilbert__augment,42,23.8,"[11.9, 35.7]",12.2
+paraphrase,distilbert__adv,42,31.0,"[16.7, 45.2]",11.3
+paraphrase,distilbert+spell,42,9.5,"[2.4, 19.0]",9.4
+paraphrase,distilbert__adv+spell,42,35.7,"[21.4, 50.0]",11.1

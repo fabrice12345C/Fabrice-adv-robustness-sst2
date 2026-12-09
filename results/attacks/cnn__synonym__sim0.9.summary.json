@@ -1,0 +1,15 @@
+{
+  "model": "cnn",
+  "attack": "synonym",
+  "tag": "sim0.9",
+  "n": 500,
+  "clean_acc": 0.802,
+  "adv_acc": 0.368,
+  "adv_acc_ci_low": 0.326,
+  "adv_acc_ci_high": 0.41,
+  "attack_success_rate": 0.5411471321695761,
+  "avg_perturb_ratio": 0.10740232549575598,
+  "avg_queries": 21.658354114713216,
+  "avg_semantic_sim": 0.9418266470531165,
+  "seconds": 51.79077610000968
+}

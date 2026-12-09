@@ -1,0 +1,32 @@
+{
+  "name": "cnn__augment",
+  "model": "cnn",
+  "defense": "augment",
+  "n_train": 80352,
+  "train_seconds": 434.8199356000405,
+  "num_parameters": 3804806,
+  "size_mb": 15.715371,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5127713104635062,
+      "dev_acc": 0.862
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.29162508062350706,
+      "dev_acc": 0.8975
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.20831160021227035,
+      "dev_acc": 0.915
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.16615513694661396,
+      "dev_acc": 0.9175
+    }
+  ],
+  "best_dev_acc": 0.9175
+}
