@@ -27,7 +27,7 @@ The attacks are run against **6 architectures**: TF-IDF with word and with chara
 - **Pre-training does help against synonyms and paraphrases:** DistilBERT gains +11 to +19 points under these attacks.
 - **The best defense against typos is spell correction plus adversarial training.** It raises DistilBERT's accuracy under the typo attack from 17.2 % to **48.6 %** with no clean-accuracy cost.
 - **Adaptive evaluation matters.** Under transfer attacks the spell checker seems to block 90 % of typo attacks, but an adaptive attacker still succeeds 52 % of the time.
-- **Many "successful" synonym attacks are not valid.** By manual check, only 62 % keep the original label.
+- **Many "successful" synonym attacks are not valid.** By manual check of 50 of them, 13 (26 %) do not keep the original label.
 
 
 ## Installation
