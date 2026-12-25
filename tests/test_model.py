@@ -8,20 +8,22 @@ Run with ``pytest -q``.
 import random
 import sys
 from pathlib import Path
+from typing import Sequence
 
 import numpy as np
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from models.baseline import BiLSTMClassifier, NeuralTextClassifier, TextCNN, TfidfLogReg  # noqa: E402
 from models.utils import QueryCounter, TextClassifier  # noqa: E402
 from src.attacks import CharAttack, SynonymAttack, _word_change_ratio, char_variants, ptb_style  # noqa: E402
 from src.defenses import SpellCorrectedClassifier, SpellCorrector, augment_random, random_char_noise  # noqa: E402
-from src.evaluation import bootstrap_ci, mcnemar, paired_bootstrap_diff, summarize_attack  # noqa: E402
-from src.inference import InvalidInputError, validate_input  # noqa: E402
-from src.preprocessing import Vocab, normalize_text, tokenize  # noqa: E402
+from src.evaluation import bootstrap_ci, clean_metrics, mcnemar, paired_bootstrap_diff, summarize_attack  # noqa: E402
+from src.inference import InvalidInputError, validate_input, word_importance  # noqa: E402
+from src.preprocessing import Vocab, build_splits, normalize_text, tokenize  # noqa: E402
 
 TEXTS = ["a great and wonderful movie", "a terrible and boring movie", "great acting , wonderful story",
          "boring plot , terrible acting", "wonderful", "terrible"] * 5
@@ -33,7 +35,8 @@ class KeywordModel(TextClassifier):
 
     name = "keyword"
 
-    def predict_proba(self, texts):
+    def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
+        """P(positive) = sigmoid(2 * (#positive keywords - #negative keywords))."""
         out = []
         for t in texts:
             score = sum(w in ("great", "wonderful") for w in t.split()) - sum(w in ("terrible", "boring") for w in t.split())
@@ -177,3 +180,49 @@ def test_input_validation():
     for bad in ["", "   ", "!!! ???", 42, "a" * 2000]:
         with pytest.raises(InvalidInputError):
             validate_input(bad)
+
+
+# --------------------------------------------------------------------------- reproducibility & extras
+def test_build_splits_dedups_and_stratifies(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    sents = [f"positive phrase {i}" for i in range(60)] + [f"negative phrase {i}" for i in range(40)]
+    labels = [1] * 60 + [0] * 40
+    import pandas as pd
+    pd.DataFrame({"sentence": sents + sents[:10], "label": labels + labels[:10]}).to_csv(raw / "sst2_train.csv", index=False)
+    pd.DataFrame({"sentence": ["held out"], "label": [1]}).to_csv(raw / "sst2_validation.csv", index=False)
+    s = build_splits(dev_size=20, seed=0, raw_dir=raw, out_dir=tmp_path / "out")
+    assert len(s["train"]) + len(s["dev"]) == 100           # duplicates removed
+    assert set(s["train"].text).isdisjoint(s["dev"].text)   # no train/dev overlap
+    assert s["dev"].label.mean() == pytest.approx(0.6)       # class ratio preserved
+
+
+def test_processed_splits_have_no_test_leakage():
+    proc = ROOT / "data" / "processed"
+    if not (proc / "train.csv").exists():
+        pytest.skip("processed splits not built")
+    import pandas as pd
+    tr, te = (pd.read_csv(proc / f"{n}.csv", keep_default_na=False) for n in ("train", "test"))
+    assert set(tr.text).isdisjoint(te.text)
+    assert len(te) == 872
+
+
+def test_query_counter_counts_every_text():
+    qc = QueryCounter(KeywordModel())
+    qc.predict_proba(["great", "boring", "x"])
+    qc.predict_proba(["y"])
+    assert qc.queries == 4
+    qc.reset()
+    assert qc.queries == 0
+
+
+def test_word_importance_ranks_sentiment_word_first():
+    imp = word_importance(KeywordModel(), "the movie was wonderful")
+    assert max(imp, key=lambda t: abs(t[1]))[0] == "wonderful"
+
+
+def test_clean_metrics_on_known_model():
+    texts = ["great", "boring", "great", "terrible"]
+    metrics, probs = clean_metrics(KeywordModel(), texts, [1, 0, 0, 0])
+    assert metrics["accuracy"] == pytest.approx(0.75)
+    assert probs.shape == (4, 2)

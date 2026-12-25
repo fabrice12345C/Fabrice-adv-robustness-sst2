@@ -49,6 +49,7 @@ def tokenize_like_sst(text: str) -> str:
 
 @dataclass
 class Prediction:
+    """Output of `predict`: label, class probabilities and latency."""
     text: str
     label: str
     confidence: float
@@ -78,6 +79,7 @@ def word_importance(model: TextClassifier, text: str) -> list[tuple[str, float]]
 
 
 def main() -> None:
+    """Command-line entry point: classify one sentence."""
     ap = argparse.ArgumentParser()
     ap.add_argument("text")
     ap.add_argument("--model", default="distilbert")

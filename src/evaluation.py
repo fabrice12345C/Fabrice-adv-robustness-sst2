@@ -25,7 +25,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -37,6 +37,9 @@ from tqdm import tqdm  # noqa: E402
 
 from models.utils import PROJECT_ROOT, TextClassifier, load_config, save_json, set_seed, timer  # noqa: E402
 from src.preprocessing import load_splits  # noqa: E402
+
+if TYPE_CHECKING:
+    from src.attacks import GreedyWordAttack, ParaphraseAttack
 
 
 # --------------------------------------------------------------------------- statistics
@@ -71,7 +74,7 @@ def mcnemar(a_correct: Sequence[bool], b_correct: Sequence[bool]) -> dict:
 
 # --------------------------------------------------------------------------- clean evaluation
 def clean_metrics(model: TextClassifier, texts: list[str], labels: list[int]) -> tuple[dict, np.ndarray]:
-    """Accuracy (with CI), macro-F1 and latency on clean data. Also returns predictions."""
+    """Accuracy (with CI), macro-F1 and latency on clean data. Also returns the class probabilities."""
     with timer() as t:
         probs = model.predict_proba(texts)
     preds = probs.argmax(1)
@@ -108,7 +111,7 @@ def summarize_attack(results: list[dict]) -> dict:
     }
 
 
-def run_attack(model: TextClassifier, attack, df: pd.DataFrame, out_path: Path) -> list[dict]:
+def run_attack(model: TextClassifier, attack: GreedyWordAttack | ParaphraseAttack, df: pd.DataFrame, out_path: Path) -> list[dict]:
     """Attack every example of ``df``; results are streamed to a JSONL file (resumable)."""
     done: list[dict] = []
     if out_path.exists():
@@ -138,6 +141,7 @@ def make_model(cfg: dict, name: str) -> TextClassifier:
 
 
 def main() -> None:
+    """Command-line entry point: clean evaluation or attack runs."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["clean", "attack"])
     ap.add_argument("--config", default="configs/config.yaml")

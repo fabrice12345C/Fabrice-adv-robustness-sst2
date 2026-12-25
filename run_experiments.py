@@ -31,6 +31,7 @@ ATTACKS = ["char", "synonym", "paraphrase"]
 
 
 def train_steps() -> list[tuple[Path, list[str]]]:
+    """Training steps: the base models, then the defended variants."""
     steps = [(CKPT / m, ["src/training.py", "--model", m]) for m in BASE_MODELS]
     for run in [d for d in DEFENDED if "+spell" not in d]:
         model, defense = run.split("__")
@@ -39,16 +40,19 @@ def train_steps() -> list[tuple[Path, list[str]]]:
 
 
 def clean_steps() -> list[tuple[Path, list[str]]]:
+    """Clean-evaluation steps for every base and defended model."""
     return [(RES / "clean" / f"{m}.json", ["src/evaluation.py", "clean", "--models", m])
             for m in BASE_MODELS + DEFENDED]
 
 
 def attack_steps() -> list[tuple[Path, list[str]]]:
+    """Attack steps: every model against the char, synonym and paraphrase attacks."""
     return [(RES / "attacks" / f"{m}__{a}.summary.json", ["src/evaluation.py", "attack", "--models", m, "--attacks", a])
             for m in BASE_MODELS + DEFENDED for a in ATTACKS]
 
 
 def ablation_steps() -> list[tuple[Path, list[str]]]:
+    """Ablation steps: A1 random ranking, A2 perturbation budget, A3 similarity threshold."""
     steps = []
     # A1: word-importance ranking vs random order
     for m in ["cnn", "bert_mini", "distilbert"]:
@@ -74,6 +78,7 @@ def ablation_steps() -> list[tuple[Path, list[str]]]:
 
 
 def report_steps() -> list[tuple[Path | None, list[str]]]:
+    """Final steps: hyper-parameter search, transfer evaluation, tables/figures, error analysis."""
     return [(RES / "hparams.csv", ["src/hparam_search.py"]), (None, ["src/transfer_eval.py"]),
             (None, ["src/report_tables.py"]), (None, ["src/error_analysis.py"])]
 
@@ -83,6 +88,7 @@ PHASES = {"train": train_steps, "clean": clean_steps, "attacks": attack_steps, "
 
 
 def main() -> None:
+    """Parse the phases to run and execute every step whose output is missing."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phase", nargs="+", choices=list(PHASES), default=list(PHASES))
     ap.add_argument("--dry-run", action="store_true")

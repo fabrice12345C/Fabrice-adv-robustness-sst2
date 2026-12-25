@@ -19,6 +19,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from typing import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -44,6 +45,7 @@ class Lexicon:
     """Hu & Liu opinion lexicon (+ simple polarity lookups)."""
 
     def __init__(self) -> None:
+        """Load the Hu & Liu opinion lexicon (positive and negative word sets)."""
         from nltk.corpus import opinion_lexicon
 
         from src.attacks import ensure_nltk
@@ -52,9 +54,11 @@ class Lexicon:
         self.pos, self.neg = set(opinion_lexicon.positive()), set(opinion_lexicon.negative())
 
     def polarity(self, w: str) -> int:
+        """Return +1 for a positive word, -1 for a negative word, 0 otherwise."""
         return 1 if w in self.pos else -1 if w in self.neg else 0
 
     def counts(self, text: str) -> tuple[int, int]:
+        """Return the number of positive and negative lexicon words in the text."""
         ws = text.split()
         return sum(w in self.pos for w in ws), sum(w in self.neg for w in ws)
 
@@ -87,7 +91,7 @@ def categorize_clean(text: str, label: int, conf_wrong: float, lex: Lexicon, voc
 
 
 # --------------------------------------------------------------------------- adversarial errors
-def categorize_adversarial(r: dict, lex: Lexicon, vocab: set[str], tagger) -> dict:
+def categorize_adversarial(r: dict, lex: Lexicon, vocab: set[str], tagger: Callable[[list[str]], list[tuple[str, str]]]) -> dict:
     """Rule-based category for a successful attack result dict."""
     a = r["attack"]
     changes = r.get("changes") or []
@@ -147,6 +151,7 @@ def categorize_adversarial(r: dict, lex: Lexicon, vocab: set[str], tagger) -> di
 
 # --------------------------------------------------------------------------- reporting
 def describe_bins(df: pd.DataFrame, col: str, bins: list[float], labels: list[str]) -> dict:
+    """Count rows and error rate per bin of a numeric column."""
     cut = pd.cut(df[col], bins=bins, labels=labels, include_lowest=True)
     return df.groupby(cut, observed=False)["success"].agg(["mean", "count"]).round(3).to_dict(orient="index")
 
@@ -177,6 +182,7 @@ def plot_categories(counts: dict[str, Counter], path: Path) -> None:
 
 
 def main() -> None:
+    """Categorize the clean and adversarial errors of a model and write tables, examples and figure."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="distilbert")
     args = ap.parse_args()

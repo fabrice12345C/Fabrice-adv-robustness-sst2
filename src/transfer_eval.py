@@ -27,6 +27,7 @@ from src.evaluation import bootstrap_ci, make_model  # noqa: E402
 
 
 def main() -> None:
+    """Feed the source model's successful adversarial texts to the defended models."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="distilbert")
     ap.add_argument("--targets", nargs="+", default=None)

@@ -18,7 +18,8 @@ import numpy as np, pandas as pd, matplotlib.pyplot as plt
 pd.set_option('display.max_colwidth', 120)"""
 
 
-def nb(cells):
+def nb(cells: list[str]) -> nbf.NotebookNode:
+    """Build a notebook from strings; a 'md:' prefix marks a markdown cell, others are code."""
     book = nbf.v4.new_notebook()
     book.cells = [nbf.v4.new_markdown_cell(c[3:]) if c.startswith("md:") else nbf.v4.new_code_cell(c) for c in cells]
     book.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

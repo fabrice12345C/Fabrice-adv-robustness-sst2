@@ -91,6 +91,7 @@ class Vocab:
     """Word-level vocabulary mapping tokens to integer ids (0=pad, 1=unk)."""
 
     def __init__(self, itos: Sequence[str]) -> None:
+        """Build the word->index map from an index->word list (0 = pad, 1 = unk)."""
         self.itos = list(itos)
         self.stoi = {w: i for i, w in enumerate(self.itos)}
 
@@ -102,9 +103,11 @@ class Vocab:
         return cls([PAD, UNK] + words)
 
     def __len__(self) -> int:
+        """Vocabulary size."""
         return len(self.itos)
 
     def __contains__(self, word: str) -> bool:
+        """Whether the word is in the vocabulary."""
         return word in self.stoi
 
     def encode(self, text: str, max_len: int) -> list[int]:

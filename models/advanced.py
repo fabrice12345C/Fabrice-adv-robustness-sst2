@@ -19,6 +19,7 @@ from models.utils import TextClassifier, set_seed
 
 
 def get_device() -> torch.device:
+    """Return the CUDA device if available, else the CPU."""
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -27,6 +28,7 @@ class TransformerClassifier(TextClassifier):
 
     def __init__(self, model_name: str = "distilbert-base-uncased", max_len: int = 64,
                  name: str | None = None, _load_from: str | Path | None = None) -> None:
+        """Load a pre-trained encoder with a fresh 2-way classification head."""
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         src = str(_load_from) if _load_from else model_name
@@ -38,6 +40,7 @@ class TransformerClassifier(TextClassifier):
         self.name = name or model_name.split("/")[-1]
 
     def _encode(self, texts: Sequence[str]) -> dict[str, torch.Tensor]:
+        """Tokenize a batch of texts (truncate to max_len, pad to the longest)."""
         enc = self.tokenizer(list(texts), truncation=True, max_length=self.max_len,
                              padding=True, return_tensors="pt")
         return {k: v.to(self.device) for k, v in enc.items()}
@@ -102,6 +105,7 @@ class TransformerClassifier(TextClassifier):
 
     @torch.no_grad()
     def predict_proba(self, texts: Sequence[str], batch_size: int = 128) -> np.ndarray:
+        """Return class probabilities, shape (n, 2); texts are sorted by length to reduce padding."""
         self.net.eval()
         texts = list(texts)
         if not texts:
@@ -116,9 +120,11 @@ class TransformerClassifier(TextClassifier):
         return out
 
     def num_parameters(self) -> int:
+        """Number of trainable parameters."""
         return sum(p.numel() for p in self.net.parameters() if p.requires_grad)
 
     def save(self, path: str | Path) -> None:
+        """Save weights, tokenizer and a meta.txt (model_name, max_len, name) to `path`."""
         path = Path(path)
         path.mkdir(parents=True, exist_ok=True)
         self.net.save_pretrained(path)
@@ -127,6 +133,7 @@ class TransformerClassifier(TextClassifier):
 
     @classmethod
     def load(cls, path: str | Path) -> "TransformerClassifier":
+        """Rebuild a classifier from a directory written by `save`."""
         model_name, max_len, name = (Path(path) / "meta.txt").read_text().splitlines()[:3]
         return cls(model_name, int(max_len), name, _load_from=path)
 

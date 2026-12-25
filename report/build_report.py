@@ -38,6 +38,7 @@ blockquote { margin: 6px 20px; font-size: 9.5pt; color: #333; }
 
 
 def find_browser() -> str:
+    """Return the path of an installed Edge or Chrome executable for headless PDF printing."""
     for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
               r"C:\Program Files\Google\Chrome\Application\chrome.exe"]:
         if Path(p).exists():
@@ -49,6 +50,7 @@ def find_browser() -> str:
 
 
 def main() -> None:
+    """Concatenate part*.md, convert to HTML and print it to report.pdf with a headless browser."""
     md = "\n\n".join(p.read_text(encoding="utf-8") for p in sorted(HERE.glob("part*.md")))
     (HERE / "report.md").write_text(md, encoding="utf-8")
     body = markdown.markdown(md, extensions=["tables", "md_in_html", "attr_list"])

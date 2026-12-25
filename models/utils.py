@@ -51,6 +51,7 @@ def save_json(obj: Any, path: str | Path) -> None:
 
 
 def _json_default(o: Any) -> Any:
+    """Make numpy scalars and arrays JSON-serialisable."""
     if isinstance(o, (np.integer,)):
         return int(o)
     if isinstance(o, (np.floating,)):
@@ -104,13 +105,16 @@ class QueryCounter(TextClassifier):
     """
 
     def __init__(self, model: TextClassifier) -> None:
+        """Wrap `model` and start counting queries at zero."""
         self.model = model
         self.name = model.name
         self.queries = 0
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
+        """Forward to the wrapped model and add len(texts) to the query count."""
         self.queries += len(texts)
         return self.model.predict_proba(texts)
 
     def reset(self) -> None:
+        """Reset the query count to zero."""
         self.queries = 0

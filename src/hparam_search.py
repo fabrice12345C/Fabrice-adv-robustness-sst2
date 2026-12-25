@@ -27,6 +27,7 @@ from src.preprocessing import Vocab, load_splits  # noqa: E402
 
 
 def main() -> None:
+    """Grid-search the main hyper-parameters of TF-IDF, CNN and BERT-mini on the dev set."""
     cfg = load_config(PROJECT_ROOT / "configs" / "config.yaml")
     set_seed(cfg["seed"])
     s = load_splits()

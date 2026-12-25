@@ -41,11 +41,13 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#999999", "axes.labelco
 
 # --------------------------------------------------------------------------- loading
 def load_summary(model: str, attack: str, tag: str = "") -> dict | None:
+    """Load an attack summary JSON, or None if the run is missing."""
     p = RES / "attacks" / (f"{model}__{attack}" + (f"__{tag}" if tag else "") + ".summary.json")
     return json.loads(p.read_text()) if p.exists() else None
 
 
 def load_attack_rows(model: str, attack: str, tag: str = "") -> list[dict] | None:
+    """Load the per-example attack results (JSONL), or None if the run is missing."""
     p = RES / "attacks" / (f"{model}__{attack}" + (f"__{tag}" if tag else "") + ".jsonl")
     if not p.exists():
         return None
@@ -53,21 +55,25 @@ def load_attack_rows(model: str, attack: str, tag: str = "") -> list[dict] | Non
 
 
 def load_clean(model: str) -> dict | None:
+    """Load the clean-evaluation metrics of a model, or None."""
     p = RES / "clean" / f"{model}.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
 def load_train(model: str) -> dict:
+    """Load the training log (time, parameters) of a model; '+spell' uses its base model."""
     p = RES / "training" / f"{model.replace('+spell', '')}.json"
     return json.loads(p.read_text()) if p.exists() else {}
 
 
 def pct(x: float | None) -> float | None:
+    """Convert a fraction to a percentage rounded to 0.1, keeping None/NaN as None."""
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(100 * x, 1)
 
 
 # --------------------------------------------------------------------------- tables
 def robustness_table(models: list[str]) -> pd.DataFrame:
+    """Build the robustness table: clean metrics and per-attack adversarial accuracy/ASR."""
     rows = []
     for m in models:
         c, tr = load_clean(m), load_train(m)
@@ -109,6 +115,7 @@ def significance_table(pairs: list[tuple[str, str]]) -> pd.DataFrame:
 
 
 def _sig(ca: np.ndarray, cb: np.ndarray) -> dict:
+    """Paired bootstrap difference and McNemar p-value for two correctness vectors."""
     d = paired_bootstrap_diff(ca, cb)
     mc = mcnemar(ca, cb)
     return {"acc_A": pct(ca.mean()), "acc_B": pct(cb.mean()), "diff_pts": pct(d["diff"]),
@@ -117,6 +124,7 @@ def _sig(ca: np.ndarray, cb: np.ndarray) -> dict:
 
 
 def ablation_table() -> pd.DataFrame:
+    """Build the ablation table (ranking, budget, similarity threshold)."""
     rows = []
     for m in ["cnn", "bert_mini", "distilbert"]:
         for a in ["char", "synonym", "paraphrase"]:
@@ -200,6 +208,7 @@ def budget_curves(abl: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    """Write all tables (CSV) and figures (PNG)."""
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     main_t = robustness_table(BASE)

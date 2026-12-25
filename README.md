@@ -169,7 +169,17 @@ Then open http://localhost:8501. If `models/checkpoints/` is present in the buil
 pytest -q
 ```
 
-The suite has 19 unit tests covering preprocessing, model forward passes, save and load, the attacks (budget, skip logic, ranking), the defenses and the evaluation metrics and statistics.
+The suite has 24 unit tests covering preprocessing (including a train/test leakage check), model forward passes, save and load, the attacks (budget, skip logic, ranking), the defenses and the evaluation metrics and statistics.
+
+## Notebooks
+
+`notebooks/exploration.ipynb` (dataset statistics, attack walk-through) and `notebooks/analysis.ipynb` (results, figures, error examples) are stored executed, so they can be read on GitHub directly. To regenerate them (needs Jupyter, not required by the demo):
+
+```bash
+pip install jupyter
+python notebooks/build_notebooks.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+```
 
 ## Project Structure
 
@@ -225,4 +235,4 @@ See the reference list in `report.pdf`. The main ones: Socher et al. (2013), Kim
 
 ## Use of AI tools
 
-This project was developed with the help of a coding assistant (Claude Code). All design choices, results and analyses were reviewed, and the author can explain every component.
+With the instructor's agreement (AI tools may be used freely, provided the student knows the project), this project was built with extensive help from an AI coding assistant (Claude Code). The assistant wrote most of the code, ran the experiments and drafted the report and the 50 manual annotations; the author reviewed the methodology, results, annotations and analyses and can explain every component.

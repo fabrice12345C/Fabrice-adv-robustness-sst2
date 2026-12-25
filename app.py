@@ -19,8 +19,13 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from models.utils import PROJECT_ROOT, dir_size_mb, load_config, timer
+from typing import TYPE_CHECKING
+
+from models.utils import PROJECT_ROOT, TextClassifier, dir_size_mb, load_config, timer
 from src.inference import LABELS, InvalidInputError, predict, validate_input, word_importance
+
+if TYPE_CHECKING:
+    from src.attacks import BackTranslator, SentenceEncoder
 
 CFG = load_config(PROJECT_ROOT / "configs" / "config.yaml")
 CKPT = PROJECT_ROOT / CFG["paths"]["checkpoints"]
@@ -41,6 +46,7 @@ st.set_page_config(page_title="Adversarial Robustness Lab", page_icon="🛡️",
 
 # --------------------------------------------------------------------------- cached resources
 def available_models() -> list[str]:
+    """List the trained checkpoints, best models first, plus the '+spell' variants."""
     names = sorted(p.name for p in CKPT.iterdir() if p.is_dir()) if CKPT.exists() else []
     order = ["distilbert", "bert_mini", "bilstm", "cnn", "tfidf_word", "tfidf_char"]
     names.sort(key=lambda n: (order.index(n.split("__")[0]) if n.split("__")[0] in order else 99, n))
@@ -48,27 +54,31 @@ def available_models() -> list[str]:
 
 
 @st.cache_resource(show_spinner="Loading model…")
-def get_model(name: str):
+def get_model(name: str) -> TextClassifier:
+    """Load a model once and cache it across Streamlit reruns."""
     from src.evaluation import make_model
 
     return make_model(CFG, name)
 
 
 @st.cache_resource(show_spinner="Loading sentence encoder…")
-def get_encoder():
+def get_encoder() -> SentenceEncoder:
+    """Load the MiniLM sentence encoder once (used by the synonym/paraphrase attacks)."""
     from src.attacks import SentenceEncoder
 
     return SentenceEncoder()
 
 
 @st.cache_resource(show_spinner="Loading translation models (first time only)…")
-def get_backtranslator():
+def get_backtranslator() -> BackTranslator:
+    """Load the MarianMT back-translation models once (paraphrase attack, slow on first call)."""
     from src.attacks import BackTranslator
 
     return BackTranslator(pivots=("fr",), n_forward=3, n_back=2)
 
 
-def model_info(name: str, model) -> dict:
+def model_info(name: str, model: TextClassifier) -> dict:
+    """Return the parameter count (millions) and checkpoint size (MB) shown in the sidebar."""
     base = name.replace("+spell", "")
     path = CKPT / base
     return {"parameters": f"{model.num_parameters() / 1e6:.2f} M", "size on disk": f"{dir_size_mb(path):.1f} MB"}
@@ -106,6 +116,7 @@ def highlight_changes(original: str, perturbed: str) -> str:
 
 
 def prob_bar(probs: np.ndarray) -> None:
+    """Draw a horizontal bar chart of the class probabilities."""
     st.bar_chart(pd.DataFrame({"probability": probs}, index=list(LABELS)), height=180, horizontal=True)
 
 

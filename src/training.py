@@ -30,6 +30,7 @@ def run_name(model_key: str, defense: str = "none") -> str:
 
 
 def checkpoint_dir(cfg: dict, name: str) -> Path:
+    """Directory where the checkpoint of run `name` is stored."""
     return PROJECT_ROOT / cfg["paths"]["checkpoints"] / name
 
 
@@ -65,6 +66,7 @@ def build_model(cfg: dict, key: str, train_texts: list[str], name: str) -> TextC
 
 def fit_model(model: TextClassifier, cfg: dict, key: str, texts: list[str], labels: list[int],
               dev: tuple[list[str], list[int]]) -> dict:
+    """Train a model with the hyper-parameters of its config entry (dev set used for early stopping)."""
     mcfg = cfg["models"][key]
     if mcfg["type"] == "tfidf":
         model.fit(texts, labels)
@@ -140,6 +142,7 @@ def train(cfg: dict, key: str, defense: str = "none", vocab_from_clean: bool = T
 
 
 def main() -> None:
+    """Command-line entry point: train one or more models with a given defense."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/config.yaml")
     ap.add_argument("--model", required=True, nargs="+", help="model key(s) from the config")

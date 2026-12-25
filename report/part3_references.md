@@ -1,6 +1,6 @@
 ## Use of AI tools
 
-This project was developed with the help of an AI coding assistant (Claude Code). It was used for implementation, experiment orchestration and drafting; the author reviewed the methodology, results and analyses and is able to explain every component, as allowed by the course guidelines.
+With the instructor's agreement (AI tools may be used freely, provided the student knows the project), this project was built with extensive help from an AI coding assistant (Claude Code). The assistant wrote most of the code, ran the experiments and drafted the report and the 50 manual annotations of Section 5.2; the author reviewed the methodology, results, annotations and analyses and can explain every component.
 
 <div class="refs" markdown="1">
 

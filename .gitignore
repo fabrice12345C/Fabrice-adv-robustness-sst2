@@ -2,9 +2,13 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-data/raw/
+data/raw/*
+!data/raw/.gitkeep
 models/checkpoints/
 logs/
 .pytest_cache/
 .ipynb_checkpoints/
 report/report.html
+STUDY_GUIDE.md
+QUESTIONS_FOR_PROFESSOR.md
+submission/

@@ -32,7 +32,7 @@ import random
 import string
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -58,6 +58,7 @@ def ensure_nltk() -> None:
 
 
 def stopwords() -> set[str]:
+    """Return the NLTK English stop-word list (protected from substitution)."""
     ensure_nltk()
     from nltk.corpus import stopwords as sw
 
@@ -73,6 +74,7 @@ class SentenceEncoder:
     """
 
     def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2") -> None:
+        """Load the sentence-transformer model; embeddings are cached per sentence."""
         import torch
         from transformers import AutoModel, AutoTokenizer
 
@@ -82,6 +84,7 @@ class SentenceEncoder:
         self._cache: dict[str, np.ndarray] = {}
 
     def encode(self, texts: Sequence[str], batch_size: int = 128) -> np.ndarray:
+        """Return L2-normalised mean-pooled embeddings, computing only uncached sentences."""
         todo = [t for t in dict.fromkeys(texts) if t not in self._cache]
         for i in range(0, len(todo), batch_size):
             chunk = todo[i:i + batch_size]
@@ -125,6 +128,7 @@ class AttackResult:
     changes: list[tuple[int, str, str]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        """Return the result as a plain dict (one JSONL line)."""
         return asdict(self)
 
 
@@ -137,6 +141,7 @@ class GreedyWordAttack:
     def __init__(self, max_perturb_ratio: float = 0.3, ranking: str = "importance",
                  encoder: SentenceEncoder | None = None, sim_threshold: float = 0.0,
                  max_candidates: int = 10, seed: int = 0) -> None:
+        """Configure the perturbation budget, word ranking, similarity constraint and candidate count."""
         if ranking not in ("importance", "random"):
             raise ValueError("ranking must be 'importance' or 'random'")
         self.max_perturb_ratio, self.ranking = max_perturb_ratio, ranking
@@ -149,6 +154,7 @@ class GreedyWordAttack:
         return any(c.isalpha() for c in words[i])
 
     def candidates(self, words: list[str], i: int, context: dict) -> list[str]:
+        """Return replacement candidates for word i (implemented by subclasses)."""
         raise NotImplementedError
 
     def prepare(self, words: list[str]) -> dict:
@@ -157,6 +163,7 @@ class GreedyWordAttack:
 
     # -- search ----------------------------------------------------------------------
     def attack(self, model: TextClassifier, text: str, label: int) -> AttackResult:
+        """Greedily perturb the most important words until the prediction flips or the budget is spent."""
         counter = model if isinstance(model, QueryCounter) else QueryCounter(model)
         counter.reset()
         words = text.split()
@@ -205,7 +212,10 @@ class GreedyWordAttack:
         final = " ".join(current)
         return self._result(text, final, label, pred0, pred0, p0[label], cur_conf, "failed", counter, changes, words)
 
-    def _result(self, text, final, label, pred0, pred1, c0, c1, status, counter, changes, words) -> AttackResult:
+    def _result(self, text: str, final: str, label: int, pred0: int, pred1: int, c0: float, c1: float,
+                status: str, counter: QueryCounter, changes: list[tuple[int, str, str]],
+                words: list[str]) -> AttackResult:
+        """Build the AttackResult (semantic similarity, perturbation ratio, query count)."""
         sim = 1.0
         if self.encoder is not None and final != text:
             sim = float(self.encoder.similarity(text, [final])[0])
@@ -252,14 +262,17 @@ class CharAttack(GreedyWordAttack):
     name = "char"
 
     def attackable(self, words: list[str], i: int) -> bool:
+        """Only alphabetic words of length >= 3 are perturbed."""
         return len(words[i]) >= 3 and words[i].isalpha()
 
     def candidates(self, words: list[str], i: int, context: dict) -> list[str]:
+        """Return up to max_candidates character-level variants of word i."""
         return char_variants(words[i], self.rng, self.max_candidates)
 
 
 # --------------------------------------------------------------------------- word-level
 def _wordnet_pos(tag: str) -> str | None:
+    """Map a Penn Treebank POS tag to the WordNet POS code, or None."""
     return {"J": "a", "V": "v", "N": "n", "R": "r"}.get(tag[:1])
 
 
@@ -269,16 +282,19 @@ class SynonymAttack(GreedyWordAttack):
     name = "synonym"
 
     def __init__(self, *args, sim_threshold: float = 0.8, **kwargs) -> None:
+        """Load WordNet and the stop-word list; enforce the sentence-similarity threshold."""
         super().__init__(*args, sim_threshold=sim_threshold, **kwargs)
         ensure_nltk()
         self._stop = stopwords()
         self._cache: dict[tuple[str, str | None], list[str]] = {}
 
     def attackable(self, words: list[str], i: int) -> bool:
+        """Alphabetic non-stopwords are eligible for substitution."""
         w = words[i]
         return w.isalpha() and w not in self._stop and len(w) > 1
 
     def prepare(self, words: list[str]) -> dict:
+        """POS-tag the sentence once so synonyms keep the original part of speech."""
         import nltk
 
         return {"pos": [t for _, t in nltk.pos_tag(words)]}
@@ -299,6 +315,7 @@ class SynonymAttack(GreedyWordAttack):
         return self._cache[key]
 
     def candidates(self, words: list[str], i: int, context: dict) -> list[str]:
+        """Return WordNet synonyms of word i with the same part of speech."""
         return self.synonyms(words[i], _wordnet_pos(context["pos"][i]))
 
 
@@ -323,6 +340,7 @@ class BackTranslator:
     """Generates paraphrases by round-trip translation through pivot languages (MarianMT)."""
 
     def __init__(self, pivots: Sequence[str] = ("fr", "de"), n_forward: int = 3, n_back: int = 2) -> None:
+        """Load the MarianMT en->pivot and pivot->en models for each pivot language."""
         from transformers import MarianMTModel, MarianTokenizer
 
         self.models = {}
@@ -332,7 +350,8 @@ class BackTranslator:
                               MarianTokenizer.from_pretrained(bwd), MarianMTModel.from_pretrained(bwd).eval())
         self.n_forward, self.n_back = n_forward, n_back
 
-    def _translate(self, tok, model, texts: list[str], n: int) -> list[list[str]]:
+    def _translate(self, tok: Any, model: Any, texts: list[str], n: int) -> list[list[str]]:
+        """Translate `texts` with beam search and return the n best outputs per input."""
         import torch
 
         enc = tok(texts, return_tensors="pt", padding=True, truncation=True, max_length=128)
@@ -380,15 +399,18 @@ class ParaphraseAttack:
 
     def __init__(self, paraphrases: dict[str, list[str]], encoder: SentenceEncoder,
                  sim_threshold: float = 0.8) -> None:
+        """Store the cached paraphrases and the similarity constraint."""
         self.paraphrases, self.encoder, self.sim_threshold = paraphrases, encoder, sim_threshold
 
     def attack(self, model: TextClassifier, text: str, label: int) -> AttackResult:
+        """Try each paraphrase that passes the similarity filter; succeed if one flips the prediction."""
         counter = model if isinstance(model, QueryCounter) else QueryCounter(model)
         counter.reset()
         p0 = counter.predict_proba([text])[0]
         pred0 = int(p0.argmax())
 
-        def result(final, pred1, c1, status, sim):
+        def result(final: str, pred1: int, c1: float, status: str, sim: float) -> AttackResult:
+            """Build the AttackResult for the chosen paraphrase."""
             ratio = _word_change_ratio(text, final)
             return AttackResult(self.name, text, final, int(label), pred0, int(pred1), float(p0[label]),
                                 float(c1), status, counter.queries, ratio, float(sim))

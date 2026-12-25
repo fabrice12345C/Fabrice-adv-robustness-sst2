@@ -102,11 +102,13 @@ class SpellCorrector:
     _UNLEET = {v: k for k, v in _LOOKALIKE.items() if k not in ("i",)}  # '1' -> 'l'
 
     def __init__(self, texts: Iterable[str], min_freq: int = 2) -> None:
+        """Build the word-frequency dictionary from the (clean) training texts."""
         counts = Counter(w for t in texts for w in t.split())
         self.freq = {w: c for w, c in counts.items() if c >= min_freq}
         self._memo: dict[str, str] = {}
 
     def _edits1(self, w: str) -> set[str]:
+        """All strings one edit away from w (Norvig: deletes, transposes, replaces, inserts)."""
         letters = string.ascii_lowercase
         splits = [(w[:i], w[i:]) for i in range(len(w) + 1)]
         deletes = [a + b[1:] for a, b in splits if b]
@@ -116,6 +118,7 @@ class SpellCorrector:
         return set(deletes + swaps + replaces + inserts)
 
     def correct_word(self, w: str) -> str:
+        """Return w if known, else its most frequent known neighbour (after un-leeting), else w."""
         if w in self.freq or not any(c.isalpha() for c in w):
             return w
         if w in self._memo:
@@ -130,6 +133,7 @@ class SpellCorrector:
         return best
 
     def __call__(self, text: str) -> str:
+        """Spell-correct every token of a tokenized sentence."""
         return " ".join(self.correct_word(w) for w in text.split())
 
 
@@ -137,11 +141,14 @@ class SpellCorrectedClassifier(TextClassifier):
     """Defense wrapper: sanitise the input with :class:`SpellCorrector`, then classify."""
 
     def __init__(self, model: TextClassifier, corrector: SpellCorrector) -> None:
+        """Put the spell corrector in front of `model`."""
         self.model, self.corrector = model, corrector
         self.name = f"{model.name}+spell"
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
+        """Correct the texts, then return the wrapped model's probabilities."""
         return self.model.predict_proba([self.corrector(t) for t in texts])
 
     def num_parameters(self) -> int:
+        """Same as the wrapped model (the corrector has no trainable parameters)."""
         return self.model.num_parameters()
