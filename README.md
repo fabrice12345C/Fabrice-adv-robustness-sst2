@@ -35,8 +35,8 @@ The attacks are run against **6 architectures**: TF-IDF with word and with chara
 **Prerequisites:** Python 3.10+ (developed with 3.12), about 4 GB of disk. A GPU is optional: the whole project was developed on an 8-core laptop CPU, and CUDA is used automatically when available.
 
 ```bash
-git clone <your-repo-url>
-cd adv-robustness
+git clone https://github.com/fabrice12345C/Fabrice-adv-robustness-sst2.git
+cd Fabrice-adv-robustness-sst2
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -c "from src.attacks import ensure_nltk; ensure_nltk()"   # WordNet, POS tagger, opinion lexicon
