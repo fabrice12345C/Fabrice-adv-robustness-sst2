@@ -2,6 +2,8 @@
 
 *NLP final project, option 10: attacking and defending sentiment classifiers on SST-2.*
 
+**Author:** Fabrice Afopa (CentraleSupélec) · **Report:** [report.pdf](report.pdf)
+
 ## Overview
 
 Sentiment classifiers are accurate on clean benchmarks, but a few changes that a human barely notices can fool them: a typo (`terrible → terrib1e`), a synonym (`film → picture`) or a paraphrase. This project measures how fragile different architectures are and which defenses help.

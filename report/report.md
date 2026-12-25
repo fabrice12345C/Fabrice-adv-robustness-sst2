@@ -1,6 +1,6 @@
 # Attacking and Defending Sentiment Classifiers: A Robustness Study on SST-2
 
-<div class="authors">NLP Final Project, option 10: Adversarial Robustness for Text Classification<br>CentraleSupélec · December 2026</div>
+<div class="authors"><strong>Fabrice Afopa</strong><br>NLP Final Project, option 10: Adversarial Robustness for Text Classification<br>CentraleSupélec · December 2026</div>
 
 <div class="abstract" markdown="1">
 
